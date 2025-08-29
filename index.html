@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I ❤️ YOU – Pop Animation</title>
+  <style>
+    :root { 
+      --bg: #0f172a; 
+      --text: #e2e8f0; 
+      --heart: #ef4444; /* red heart */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 40%, #111827 0%, #0b1020 60%, #060913 100%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      color: var(--text);
+    }
+
+    .wrap {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+    .text {
+      font-size: clamp(28px, 6vw, 96px);
+      text-shadow: 0 6px 20px rgba(0,0,0,.5);
+    }
+
+    /* Heart replaces the word LOVE */
+    .heart {
+      width: clamp(40px, 7vw, 120px);
+      aspect-ratio: 1 / 1;
+      position: relative;
+      background: var(--heart);
+      transform: rotate(-45deg) scale(1);
+      animation: pop 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 10px 25px rgba(239,68,68,.35));
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--heart);
+      border-radius: 50%;
+    }
+    .heart::before { top: -50%; left: 0; }
+    .heart::after  { top: 0; left: 50%; }
+
+    @keyframes pop {
+      0%, 100% { transform: rotate(-45deg) scale(1); }
+      35% { transform: rotate(-45deg) scale(1.15); }
+      50% { transform: rotate(-45deg) scale(0.95); }
+      70% { transform: rotate(-45deg) scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="text">I</span>
+    <span class="heart"></span>
+    <span class="text">YOU</span>
+  </div>
+</body>
+</html>
